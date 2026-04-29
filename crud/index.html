@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Pro | Student Records</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Placement <span> Tracker</span></h1>
+            <p>Streamlined Student Placement Database</p>
+        </header>
+
+        <main>
+            <section class="form-section glass">
+                <h2><span id="form-title">Add New</span> Record</h2>
+                <form id="student-form">
+                    <input type="hidden" id="student-id">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" placeholder="John Doe" required minlength="2" maxlength="50"
+                                pattern="^[a-zA-Z\s]+$" title="Name should only contain alphabets and spaces">
+                        </div>
+                        <div class="input-group">
+                            <label for="rollNumber">Roll Number</label>
+                            <input type="text" id="rollNumber" placeholder="CS001" required
+                                pattern="^[A-Z]{2,3}\d{3,5}$"
+                                title="Pattern: 2-3 letters followed by 3-5 digits (e.g., CS101, BCT2004)">
+                        </div>
+                        <div class="input-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="company">Company</label>
+                            <input type="text" id="company" placeholder="Google" required minlength="2" maxlength="100">
+                        </div>
+                        <div class="input-group">
+                            <label for="package">Package (LPA)</label>
+                            <input type="number" id="package" step="0.1" placeholder="12.5" required min="0" max="200">
+                        </div>
+                        <div class="input-group">
+                            <label for="status">Status</label>
+                            <select id="status" required>
+                                <option value="" disabled>Select Status</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Placed">Placed</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" id="submit-btn" class="btn-primary">Save Record</button>
+                        <button type="button" id="cancel-btn" class="btn-secondary hidden">Cancel</button>
+                    </div>
+                </form>
+                <div id="message-container"></div>
+            </section>
+
+            <section class="list-section glass">
+                <div class="list-header">
+                    <h2>Placement Records</h2>
+                    <div class="stats">
+                        Total: <span id="total-count">0</span>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Roll No</th>
+                                <th>Email</th>
+                                <th>Company</th>
+                                <th>Package</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-list">
+                            <!-- Records will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
